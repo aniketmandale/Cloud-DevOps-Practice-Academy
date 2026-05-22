@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elevate: DevOps AI & Multi-Cloud Practice Academy</title>
+  <meta name="description" content="An interactive, high-fidelity practice application for beginner DevOps AI and Multi-Cloud Engineers to master scenario questions and ace their interviews.">
+  
+  <!-- SEO Heading and Typography -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Premium Interactive Header -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">▲</div>
+      <div class="logo-text">
+        <h1>Elevate Academy</h1>
+        <span>DevOps AI &amp; Multicloud Prep</span>
+      </div>
+    </div>
+    
+    <!-- Navigation Tabs -->
+    <div class="tabs-navigation">
+      <button class="tab-btn active" id="tab-btn-dashboard">🎯 Dashboard</button>
+      <button class="tab-btn" id="tab-btn-study">📚 Interview Prep Hub</button>
+    </div>
+
+    <!-- Right Side Actions & Stats -->
+    <div class="nav-actions">
+      <div class="nav-streak" title="Your highest practice streak of consecutive correct answers!">
+        🔥 Peak Streak: <span id="peak-streak-val">0</span>
+      </div>
+      <button id="sound-toggle" class="sound-toggle-btn sound-on">🔊 Sound On</button>
+      <button id="theme-toggle" class="btn-icon" title="Toggle Light/Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main>
+    
+    <!-- 1. PRACTICE DASHBOARD SCREEN -->
+    <section id="dashboard-screen" class="screen active">
+      <div class="dashboard-grid">
+        
+        <!-- Left Side: Welcome and Category Selectors -->
+        <div class="dashboard-left">
+          
+          <!-- Hero Presentation Banner -->
+          <div class="glass-card hero-card" style="margin-bottom: 2rem; position: relative; overflow: hidden;">
+            <div style="position: relative; z-index: 2;">
+              <h2 class="hero-title">Elevate Your <span class="gradient-text">Cloud &amp; AI Career</span></h2>
+              <p class="hero-subtitle">
+                The ultimate preparation tool engineered specifically for freshers. Master multi-cloud networking, advanced GitOps, and LLMOps infrastructures through professional real-time scenarios.
+              </p>
+              
+              <!-- Master mock test CTA -->
+              <button class="btn-primary" id="btn-start-standard">
+                🚀 Launch Standard Mock Interview (10 Questions)
+              </button>
+            </div>
+            
+            <!-- Sleek CSS gradient background sphere -->
+            <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%); border-radius: 50%;"></div>
+          </div>
+          
+          <!-- Category Selector -->
+          <div class="glass-card">
+            <h3 class="section-heading">🎯 Focus Categories</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; margin-top: -0.75rem;">
+              Select a domain below to practice an specialized set of 10 targeted questions.
+            </p>
+            
+            <div class="category-grid">
+              
+              <!-- Category 1 -->
+              <button class="category-card" data-category="AI Infrastructure / LLMOps">
+                <span class="category-icon">🤖</span>
+                <h3>AI &amp; LLMOps Infrastructure</h3>
+                <p>DCGM metric scaling, PagedAttention, vector databases, GPU allocation.</p>
+                <span class="category-count">8 Questions</span>
+              </button>
+              
+              <!-- Category 2 -->
+              <button class="category-card" data-category="Multi-Cloud Engineering">
+                <span class="category-icon">☁️</span>
+                <h3>Multi-Cloud Networking</h3>
+                <p>AWS/GCP private connections, cross-cloud state backends, Vault federations.</p>
+                <span class="category-count">8 Questions</span>
+              </button>
+              
+              <!-- Category 3 -->
+              <button class="category-card" data-category="Core DevOps &amp; GitOps">
+                <span class="category-icon">⚙️</span>
+                <h3>Core DevOps &amp; GitOps</h3>
+                <p>ArgoCD reconciles, multi-stage Docker builds, liveness probes, state locks.</p>
+                <span class="category-count">8 Questions</span>
+              </button>
+              
+              <!-- Category 4 -->
+              <button class="category-card" data-category="Junior Fundamentals">
+                <span class="category-icon">🛡️</span>
+                <h3>Junior Fundamentals</h3>
+                <p>Linux find &amp; delete, netstat/lsof binds, SSH key cryptography, IaC concepts.</p>
+                <span class="category-count">8 Questions</span>
+              </button>
+              
+            </div>
+          </div>
+          
+        </div>
+        
+        <!-- Right Side: Profile Analytics and Progression Badges -->
+        <div class="dashboard-right">
+          
+          <!-- Career Progress and Level Card -->
+          <div class="glass-card profile-card" style="margin-bottom: 2rem;">
+            <h3 class="section-heading" style="color: var(--accent);">👑 Candidate Profile</h3>
+            
+            <div class="user-badge-showcase">
+              <div class="badge-avatar" id="profile-badge-avatar">👶</div>
+              <div class="badge-info">
+                <h3 id="profile-badge-name">Fresher Cadet</h3>
+                <div class="badge-rank">Job-Hunter Grade</div>
+              </div>
+            </div>
+            
+            <div class="stats-grid">
+              <div class="stat-item">
+                <div class="stat-val" id="stat-completed">0</div>
+                <div class="stat-lbl">Quizzes Done</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val" id="stat-points">0</div>
+                <div class="stat-lbl">Practice Points</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val" id="stat-streak">0</div>
+                <div class="stat-lbl">Peak Streak</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-val" id="stat-accuracy">0%</div>
+                <div class="stat-lbl">Overall Accuracy</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Achievements Card -->
+          <div class="glass-card">
+            <h3 class="section-heading">🏆 Progression Badges</h3>
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: -0.75rem; margin-bottom: 1rem;">
+              Unlock badges as you study to demonstrate your interview readiness!
+            </p>
+            
+            <div class="achievement-list">
+              
+              <div class="achievement-item unlocked" id="badge-cadet">
+                <span class="ach-icon">👶</span>
+                <div class="ach-details">
+                  <h4>Junior Cadet</h4>
+                  <p>Initial preparation phase unlocked</p>
+                </div>
+              </div>
+              
+              <div class="achievement-item" id="badge-cloud">
+                <span class="ach-icon">☁️</span>
+                <div class="ach-details">
+                  <h4>Cloud Practitioner</h4>
+                  <p>Earn 500 total points in practice</p>
+                </div>
+              </div>
+              
+              <div class="achievement-item" id="badge-k8s">
+                <span class="ach-icon">🚀</span>
+                <div class="ach-details">
+                  <h4>Kubernetes Knight</h4>
+                  <p>Complete at least 3 quiz sets</p>
+                </div>
+              </div>
+              
+              <div class="achievement-item" id="badge-llm">
+                <span class="ach-icon">🤖</span>
+                <div class="ach-details">
+                  <h4>LLMOps Titan</h4>
+                  <p>Reach 1,500 points + 80% accuracy</p>
+                </div>
+              </div>
+              
+              <div class="achievement-item" id="badge-overlord">
+                <span class="ach-icon">👑</span>
+                <div class="ach-details">
+                  <h4>Multi-Cloud Overlord</h4>
+                  <p>3,000 points + 10-Question Perfect Streak</p>
+                </div>
+              </div>
+              
+            </div>
+          </div>
+          
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- 2. QUIZ SCREEN -->
+    <section id="quiz-screen" class="screen">
+      <div class="glass-card">
+        
+        <!-- Quiz Header metadata -->
+        <div class="quiz-header">
+          <div class="quiz-meta">
+            <div id="quiz-timer" class="quiz-timer timer-running">
+              ⏱️ <span id="timer-val">00:00</span>
+            </div>
+            <div id="quiz-score-live" class="quiz-score-live">
+              Score: <span id="live-score-val">0/10</span>
+            </div>
+          </div>
+          
+          <button onclick="if(confirm('Quit active quiz session? Progress will be lost.')) { showScreen('dashboard-screen'); }" class="btn-icon" style="border-radius: 8px; font-size: 0.8rem; padding: 0.4rem 0.8rem;" title="Exit Quiz">
+            🚪 Exit Session
+          </button>
+        </div>
+        
+        <!-- Premium Multi-Block Progress Nodes -->
+        <div class="progress-container" id="progress-bar-container">
+          <!-- Dynamically populated 10 nodes -->
+        </div>
+        
+        <!-- Core Question Panel -->
+        <div class="question-card" id="quiz-question-card">
+          <div class="question-tag-row">
+            <span class="question-category" id="quiz-cat-tag">DevOps Core</span>
+            <span class="question-difficulty" id="quiz-diff-tag">🔑 Fresher Friendly</span>
+          </div>
+          
+          <div class="question-text" id="quiz-question-text">
+            Loading your DevOps scenario question...
+          </div>
+        </div>
+        
+        <!-- Options Buttons -->
+        <div class="options-list" id="quiz-options-container">
+          <!-- Dynamically populated option buttons -->
+        </div>
+        
+        <!-- Navigation Transition Buttons -->
+        <div class="quiz-actions" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <button class="btn-secondary" id="btn-prev-question" style="opacity: 0; pointer-events: none; padding: 0.85rem 2rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 700; border-radius: var(--radius-md); transition: var(--transition-fast);">
+            <span>←</span> Back
+          </button>
+          <button class="btn-next" id="btn-next-question">
+            Next Question <span>→</span>
+          </button>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- 3. RESULTS SCREEN -->
+    <section id="results-screen" class="screen">
+      <div class="glass-card results-card">
+        
+        <!-- Radial Score presentation -->
+        <div class="results-radial" id="results-radial-score" style="--percentage: 0%;">
+          <div class="results-score-text" id="results-score-num">
+            0 <span>/ 10</span>
+          </div>
+        </div>
+        
+        <div>
+          <h2 class="feedback-headline" id="res-headline">Keep Learning!</h2>
+          <p class="feedback-body" id="res-body-text">
+            Practice makes perfect. Complete more scenario rounds to unlock your full multi-cloud potential.
+          </p>
+        </div>
+        
+        <!-- Performance breakdown metrics grid -->
+        <div class="results-grid-summary">
+          <div class="res-item">
+            <div class="res-val correct" id="res-correct">0</div>
+            <div class="res-lbl">Correct</div>
+          </div>
+          <div class="res-item">
+            <div class="res-val wrong" id="res-wrong">0</div>
+            <div class="res-lbl">Incorrect</div>
+          </div>
+          <div class="res-item">
+            <div class="res-val points" id="res-points">+0</div>
+            <div class="res-lbl">Points Earned</div>
+          </div>
+        </div>
+        
+        <!-- Actions row -->
+        <div class="results-actions">
+          <button class="btn-primary" id="btn-back-dashboard" style="flex: 1.2;">
+            🎯 Return to Dashboard
+          </button>
+          <button class="btn-secondary" id="btn-restart-quiz">
+            🔄 Retry This Category
+          </button>
+        </div>
+        
+        <!-- COLLAPSIBLE DETAILED STUDY REVIEW -->
+        <div class="review-questions-container">
+          <h3 class="section-heading" style="color: var(--secondary); margin-bottom: 1.5rem;">🔍 Technical Interview Review</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: -1rem; margin-bottom: 1.5rem;">
+            Study the questions below. Reviewing explanations is the most effective way for freshers to secure job offers.
+          </p>
+          
+          <div id="review-breakdown-container">
+            <!-- Dynamically populated review cards -->
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- 4. INTERVIEW STUDY HUB SCREEN -->
+    <section id="study-screen" class="screen">
+      <div class="glass-card" style="margin-bottom: 2rem;">
+        <h2 style="font-size: 1.85rem; font-weight: 800; margin-bottom: 0.5rem;">📚 Technical Interview Prep Sheets</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.5;">
+          A curated knowledge companion constructed specifically to help freshers land their first cloud or DevOps role. Memorize these key concepts, architectures, and system troubleshooting workflows to stand out in interviews.
+        </p>
+      </div>
+      
+      <div class="study-deck-grid">
+        
+        <!-- Card 1: LLMOps Architecture -->
+        <div class="glass-card cheat-sheet-card">
+          <h3>🤖 LLMOps &amp; AI Serving <span class="cheat-badge-inline">MUST KNOW</span></h3>
+          <div class="cheat-list">
+            
+            <div class="cheat-item">
+              <h4>1. GPU Metrics and Autoscaling</h4>
+              <p>In standard DevOps, you scale based on CPU/RAM. In LLMOps, models run on GPUs. To autoscale, you must deploy <strong>NVIDIA DCGM Exporter</strong> to expose metrics to Prometheus, and use <strong>KEDA</strong> to trigger scaling based on active GPU Core utility or memory copy cycles.</p>
+            </div>
+            
+            <div class="cheat-item">
+              <h4>2. Memory Optimization via PagedAttention</h4>
+              <p>Serving LLMs faces a massive KV-Cache (Key-Value) memory footprint bottleneck. <strong>PagedAttention</strong> (used in vLLM) partitions KV-cache into virtual page indices, resolving fragmentation and allowing up to 4x concurrency throughput gains.</p>
+            </div>
+            
+            <div class="cheat-item">
+              <h4>3. Cost-Effective GPU Scheduling</h4>
+              <p>To reduce budgets by 80%, deploy model serving on <strong>Spot GPU nodes</strong>. Use <strong>Karpenter</strong> to configure dynamic fallback to On-Demand instances, preventing downtime during spot reclaims.</p>
+            </div>
+            
+          </div>
+        </div>
+        
+        <!-- Card 2: Multi-Cloud Networking & IaC -->
+        <div class="glass-card cheat-sheet-card">
+          <h3>☁️ Multi-Cloud &amp; IaC (Terraform) <span class="cheat-badge-inline">SCENARIO</span></h3>
+          <div class="cheat-list">
+            
+            <div class="cheat-item">
+              <h4>1. Cross-Cloud VPN & Peering</h4>
+              <p>VPC Peering is vendor-confined. In multi-cloud setups, you link AWS to GCP/Azure using a shared <strong>Colocation Facility</strong> (Direct Connect + Dedicated Interconnect) or secure <strong>IPSec VPN Tunnels</strong> routed via Cloud Routers.</p>
+            </div>
+            
+            <div class="cheat-item">
+              <h4>2. Collaborative State Management</h4>
+              <p>Always maintain a secure backend (S3 with DynamoDB, or GCS) with <strong>State Locking</strong>. This prevents split-brain state corruption when multiple engineers execute Terraform simultaneously.</p>
+            </div>
+            
+            <div class="cheat-item">
+              <h4>3. Passwordless Cloud Authentication</h4>
+              <p>Never download hardcoded IAM Access Keys. Use <strong>Workload Identity Federation</strong> (GCP) or <strong>OIDC Identity Provider</strong> (AWS) to swap local container service accounts for short-lived cloud credentials dynamically.</p>
+            </div>
+            
+          </div>
+        </div>
+        
+        <!-- Card 3: Production Kubernetes & GitOps -->
+        <div class="glass-card cheat-sheet-card">
+          <h3>⚙️ Kubernetes &amp; Continuous Integration</h3>
+          <div class="cheat-list">
+            
+            <div class="cheat-item">
+              <h4>1. GitOps Reconciliations</h4>
+              <p>Traditional CI pushes code. GitOps (using <strong>ArgoCD</strong> or <strong>Flux</strong>) continuously pulls configurations. Git acts as the single source of truth. If cluster configuration changes manually, ArgoCD automatically overwrites it to match Git.</p>
+            </div>
+            
+            <div class="cheat-item">
+              <h4>2. Pod Health & Traffic Routing</h4>
+              <p>Ensure pods have defined <strong>Readiness Probes</strong>. When container dependencies (such as databases) are offline, the probe fails, immediately removing the unhealthy pod from Service ingress routing to prevent user errors.</p>
+            </div>
+            
+            <div class="cheat-item">
+              <h4>3. Secure Multi-Stage Docker builds</h4>
+              <p>Never deploy huge container images. Compile binaries in a full parent image first, then copy <em>only</em> output artifacts into a <strong>slim runtime base image</strong> (e.g. <code>alpine</code> or <code>distroless</code>). This keeps sizes under 150MB and minimizes security exposure.</p>
+            </div>
+            
+          </div>
+        </div>
+        
+        <!-- Card 4: Career & Job Hunting Guide -->
+        <div class="glass-card cheat-sheet-card">
+          <h3>💼 Landing Your First DevOps AI Job</h3>
+          <div class="cheat-list">
+            
+            <div class="cheat-item">
+              <h4>1. How to answer Written &amp; Technical questions</h4>
+              <p>Use the <strong>STAR Method</strong> (Situation, Task, Action, Result). When asked how to resolve a cloud issue, don't just give the command. Describe the environment size, the metrics observed, the security precautions taken, and the exact cost/reliability outcome.</p>
+            </div>
+            
+            <div class="cheat-item">
+              <h4>2. The 3 Pillars of Junior DevOps Engineers</h4>
+              <p>Employers value juniors who focus on: <strong>Security</strong> (never hardcode keys), <strong>Cost Observability</strong> (alerting on runaway GPU instances), and <strong>Automation</strong> (declarative Terraform modules rather than clicking in dashboards).</p>
+            </div>
+            
+            <div class="cheat-item">
+              <h4>3. Key Architecture to sketch in Interviews</h4>
+              <p>Be ready to draw a RAG inference pipeline: App Gateway -> EKS (vLLM serving pod using Spot GPUs autoscaled via Karpenter) -> Vector DB (stateless Query Nodes and indexers in GCS) -> central secrets locked in HashiCorp Vault.</p>
+            </div>
+            
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Premium Footer -->
+  <footer>
+    <p>© 2026 Elevate DevOps AI Academy. Designed for beginner Cloud and AI Infrastructure practice.</p>
+    <p style="margin-top: 0.25rem;">Built to run offline or online. Practice daily to secure your first cloud engineer role.</p>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
